@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategies · Stock Analyzer</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>Stock Analyzer</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" data-nav>Home</a>
+        <a href="analysis.html" data-nav>Analysis</a>
+        <a href="sentiment.html" data-nav>Sentiment</a>
+        <a href="trading_bot.html" data-nav>Strategies</a>
+        <a href="about.html" data-nav>About</a>
+        <a href="contact.html" data-nav>Contact</a>
+        <a href="term.html" data-nav>Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="market-ticker" role="region" aria-label="Sample market ticker">
+    <div class="market-ticker__track">
+      <div class="market-ticker__group">
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NIFTY</span> <span class="market-ticker__price up">23,739 ▲0.8%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">SENSEX</span> <span class="market-ticker__price up">78,563 ▲0.6%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">+1.3%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">-0.4%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">+0.5%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price down">-0.2%</span></span>
+      </div>
+      <div class="market-ticker__group" aria-hidden="true">
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NIFTY</span> <span class="market-ticker__price up">23,739 ▲0.8%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">SENSEX</span> <span class="market-ticker__price up">78,563 ▲0.6%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">+1.3%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">-0.4%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">+0.5%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price down">-0.2%</span></span>
+      </div>
+    </div>
+    <span class="sr-only">Ticker values are demo-only and not real-time.</span>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Strategy Configurator (Demo)</h1>
+      <p class="section-subtitle">Pick a strategy and adjust the inputs for testing locally.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Supertrend</h3>
+          <p>Often used in trending markets. Uses ATR and trailing bands.</p>
+          <button class="btn btn-outline" onclick="showInputs('supertrend')">Select Supertrend</button>
+        </div>
+        <div class="card">
+          <h3>RSI + MACD</h3>
+          <p>Mean-reversion style using RSI levels and MACD confirmation.</p>
+          <button class="btn btn-outline" onclick="showInputs('rsi-macd')">Select RSI + MACD</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Strategy Inputs</h3>
+        <div id="inputContainer" class="form-row" style="margin-top: 12px;"></div>
+        <div style="margin-top: 16px;">
+          <button class="btn" onclick="starttradingbot('start')">Run Demo</button>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top: 20px;">
+        This is a demo UI. The bot does not execute real trades.
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showInputs(strategy) {
+      const inputContainer = document.getElementById("inputContainer");
+      inputContainer.innerHTML = "";
+
+      if (strategy === "supertrend") {
+        inputContainer.innerHTML = `
+          <div>
+            <label>Last N Candles</label>
+            <input class="input" type="number" id="nCandles" placeholder="Enter number of candles" />
+          </div>
+          <div>
+            <label>ATR Multiplier</label>
+            <input class="input" type="number" id="atrMultiplier" placeholder="Enter ATR multiplier" />
+          </div>
+        `;
+      } else if (strategy === "rsi-macd") {
+        inputContainer.innerHTML = `
+          <div>
+            <label>Low RSI Limit</label>
+            <input class="input" type="number" id="lowRsi" placeholder="Enter low RSI limit" />
+          </div>
+          <div>
+            <label>High RSI Limit</label>
+            <input class="input" type="number" id="highRsi" placeholder="Enter high RSI limit" />
+          </div>
+          <div>
+            <label>MACD Fast Period</label>
+            <input class="input" type="number" id="macdFast" placeholder="Default 12" value="12" />
+          </div>
+          <div>
+            <label>MACD Slow Period</label>
+            <input class="input" type="number" id="macdSlow" placeholder="Default 26" value="26" />
+          </div>
+          <div>
+            <label>MACD Signal Period</label>
+            <input class="input" type="number" id="macdSignal" placeholder="Default 9" value="9" />
+          </div>
+        `;
+      }
+    }
+
+    function starttradingbot(action) {
+      alert(`Trading bot action: ${action} (demo only)`);
+    }
+  </script>
+</body>
+</html>
