@@ -1,5 +1,5 @@
 # Stock Analyzer
-
+https://stock-analyzer-pied.vercel.app/index.html
 A clean stock analysis demo with financial statements, sentiment snapshots, and strategy inputs.
 
 ## Features
