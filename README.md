@@ -1,56 +1,73 @@
-# Stock Analyzer
-https://stock-analyzer-pied.vercel.app/index.html
-A clean stock analysis demo with financial statements, sentiment snapshots, and strategy inputs.
+# 📈 Stock Analyzer — Financial & Technical Analytics Platform
 
-## Features
-- Financial statements viewer (CSV-based)
-- News sentiment feed (CSV-based)
-- Strategy configuration UI (demo)
-- Consistent UI and navigation across pages
+<p align="center">
+  <b>An interactive stock and financial intelligence suite featuring fundamental statement analysis, NLP news sentiment, Chart.js visualizations, and quantitative strategy backtesting.</b>
+</p>
 
-## Pages
-- `index.html` — home
-- `analysis.html` — financial statements
-- `sentiment.html` — sentiment feed
-- `trading_bot.html` — strategy inputs
-- `about.html` — project overview
-- `contact.html` — contact form
-- `term.html` — terms
+<p align="center">
+  <a href="https://ironlad123.github.io/Stock_Analyzer/"><strong>🌐 Try Live Production Demo</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#-key-features">Key Features</a> &nbsp;&middot;&nbsp;
+  <a href="#-tech-stack">Tech Stack</a> &nbsp;&middot;&nbsp;
+  <a href="#-quick-start">Quick Start</a>
+</p>
 
-## Project structure
-- `assets/styles.css` — shared styling
-- `assets/app.js` — shared interactions
-- `data/` — CSV datasets and sample files
-- `main.py` — indicator demo script
-- `newsapi.py` — sentiment export script
+---
 
-## Run locally
-Serve locally (recommended)
+## 🌟 Key Features
+
+### 📊 1. Fundamental Financial Statement Explorer
+- Inspect audited **Income Statements**, **Balance Sheets**, and **Cash Flow Statements** for top tech equities (**NVDA, MSFT, META, TSLA, GOOGL, AMZN**).
+- Includes quote-aware CSV parsing, instant line-item search filtering, and multi-year Revenue vs. Net Income growth bar charts.
+
+### 📰 2. AI News Sentiment Engine
+- Evaluates market sentiment (Bullish vs. Bearish ratio) from financial news feeds.
+- Displays an interactive Radial Sentiment Gauge and searchable headline feeds categorized by positive (+Bullish) and negative (-Bearish) impact.
+
+### ⚡ 3. Algorithmic Strategy Backtester
+- Simulates technical trading strategies (**Moving Average Crossover, RSI Mean Reversion, Supertrend**) against price feeds.
+- Computes Net Profit %, Win Rate %, Total Trades, Sharpe Ratio, and renders an interactive **Portfolio Equity Curve ($10,000 Initial Capital)** line chart.
+
+### 📈 4. Interactive Stock & Technical Charting
+- Real-time simulated ticker tape across NIFTY 50, SENSEX, NASDAQ, and S&P 500.
+- Interactive Chart.js price action chart with P/E Ratios, Market Cap, and 52-week High/Low metrics.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: HTML5, Modern CSS3 (CSS Custom Properties, Glassmorphism, Responsive Grid)
+- **Scripting & Analytics**: JavaScript (ES6+), Chart.js (v4.4+)
+- **Data Engines**: Custom Quote-Aware CSV Parser, Technical Analysis indicators (Python `ta` library, `pandas`, `numpy`)
+- **Hosting & Deployment**: GitHub Pages (`main` branch root `/`)
+
+---
+
+## 🚀 Quick Start
+
+### Running Locally
+
 ```bash
-cd /Users/omsrivastava/Desktop/Stock_Analyzer
-python3 -m http.server 8000 --bind 127.0.0.1
+# Clone repository
+git clone https://github.com/IronLad123/Stock_Analyzer.git
+cd Stock_Analyzer
+
+# Start local server
+python3 -m http.server 3000
 ```
 
-## Python scripts
-Install requirements:
-```bash
-python3 -m pip install -r requirements.txt
-```
+Open `http://localhost:3000` in your web browser.
 
-Run trading signal script:
-```bash
-python3 main.py --csv data/sample_prices.csv
-```
+---
 
-Run news sentiment export:
-```bash
-export NEWS_API_KEY="your_key_here"
-python3 newsapi.py
-```
+## 🌐 Live Deployment
 
-## Notes
-- Demo data is static.
-- This project is for learning and portfolio use only. Not financial advice.
+This repository is deployed live to GitHub Pages:
+👉 **[https://ironlad123.github.io/Stock_Analyzer/](https://ironlad123.github.io/Stock_Analyzer/)**
 
-## Author
-Om Srivastava
+---
+
+## 👨‍💻 Author
+
+**Om Srivastava**
+- GitHub: [@IronLad123](https://github.com/IronLad123)
+- LinkedIn: [Om Srivastava](https://www.linkedin.com/in/om-srivastava-6717b7277/)

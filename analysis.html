@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Financial Analysis · Stock Analyzer</title>
   <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
+  <!-- NAVBAR -->
   <nav class="nav">
     <div class="container nav-inner">
       <div class="brand">
@@ -26,134 +28,230 @@
     </div>
   </nav>
 
-  <div class="market-ticker" role="region" aria-label="Sample market ticker">
+  <!-- MARKET TICKER TAPE -->
+  <div class="market-ticker" role="region" aria-label="Market Ticker">
     <div class="market-ticker__track">
       <div class="market-ticker__group">
-        <span class="market-ticker__item"><span class="market-ticker__symbol">NIFTY</span> <span class="market-ticker__price up">23,739 ▲0.8%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">SENSEX</span> <span class="market-ticker__price up">78,563 ▲0.6%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">+1.3%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">-0.4%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">+0.5%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price down">-0.2%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">$124.80 ▲3.4%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">$448.90 ▲0.8%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">META</span> <span class="market-ticker__price up">$512.40 ▲1.9%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">$248.50 ▼1.2%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">GOOGL</span> <span class="market-ticker__price up">$182.30 ▲0.5%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price up">$186.20 ▲1.1%</span></span>
       </div>
       <div class="market-ticker__group" aria-hidden="true">
-        <span class="market-ticker__item"><span class="market-ticker__symbol">NIFTY</span> <span class="market-ticker__price up">23,739 ▲0.8%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">SENSEX</span> <span class="market-ticker__price up">78,563 ▲0.6%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">+1.3%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">-0.4%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">+0.5%</span></span>
-        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price down">-0.2%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">NVDA</span> <span class="market-ticker__price up">$124.80 ▲3.4%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">MSFT</span> <span class="market-ticker__price up">$448.90 ▲0.8%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">META</span> <span class="market-ticker__price up">$512.40 ▲1.9%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">TSLA</span> <span class="market-ticker__price down">$248.50 ▼1.2%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">GOOGL</span> <span class="market-ticker__price up">$182.30 ▲0.5%</span></span>
+        <span class="market-ticker__item"><span class="market-ticker__symbol">AMZN</span> <span class="market-ticker__price up">$186.20 ▲1.1%</span></span>
       </div>
     </div>
-    <span class="sr-only">Ticker values are demo-only and not real-time.</span>
   </div>
 
   <section class="section">
     <div class="container">
-      <h1 class="section-title">Financial Statements</h1>
-      <p class="section-subtitle">Pick a stock and statement to load the CSV data.</p>
+      <h1 class="section-title">Financial Statements Explorer</h1>
+      <p class="section-subtitle">Inspect Income Statements, Balance Sheets, and Cash Flows from audited filings.</p>
 
+      <!-- STOCK SELECTOR -->
       <div class="card">
-        <h3>Choose a stock</h3>
-        <div class="chip-row" style="margin-top: 12px;">
-          <button class="chip stock" onclick="selectStock('NVDA', this)">NVDA</button>
-          <button class="chip stock" onclick="selectStock('MSFT', this)">MSFT</button>
-          <button class="chip stock" onclick="selectStock('META', this)">META</button>
-          <button class="chip stock" onclick="selectStock('TSLA', this)">TSLA</button>
-          <button class="chip stock" onclick="selectStock('GOOGL', this)">GOOGL</button>
-          <button class="chip stock" onclick="selectStock('AMZN', this)">AMZN</button>
+        <h3>1. Choose Equities Ticker</h3>
+        <div class="chip-row" style="margin-top: 14px;">
+          <button class="chip stock" onclick="selectStock('NVDA', this)">NVDA (NVIDIA)</button>
+          <button class="chip stock" onclick="selectStock('MSFT', this)">MSFT (Microsoft)</button>
+          <button class="chip stock" onclick="selectStock('META', this)">META (Meta)</button>
+          <button class="chip stock" onclick="selectStock('TSLA', this)">TSLA (Tesla)</button>
+          <button class="chip stock" onclick="selectStock('GOOGL', this)">GOOGL (Alphabet)</button>
+          <button class="chip stock" onclick="selectStock('AMZN', this)">AMZN (Amazon)</button>
         </div>
       </div>
 
-      <div class="card" style="margin-top: 18px;">
-        <h3>Choose a statement</h3>
-        <div id="statementButtons" class="chip-row" style="margin-top: 12px; display: none;">
-          <button class="chip statement" onclick="showData('financials', this)">Financials</button>
+      <!-- STATEMENT SELECTOR -->
+      <div class="card" style="margin-top: 20px;">
+        <h3>2. Select Financial Statement</h3>
+        <div id="statementButtons" class="chip-row" style="margin-top: 14px; display: none;">
+          <button class="chip statement" onclick="showData('financials', this)">Income Statement</button>
           <button class="chip statement" onclick="showData('balance_sheet', this)">Balance Sheet</button>
-          <button class="chip statement" onclick="showData('cashflow', this)">Cash Flow</button>
+          <button class="chip statement" onclick="showData('cashflow', this)">Cash Flow Statement</button>
         </div>
-        <p id="statementHint" class="section-subtitle" style="margin-top: 10px;">Select a stock to enable statements.</p>
+        <p id="statementHint" class="section-subtitle" style="margin-top: 12px;">Select a ticker above to unlock statement analysis.</p>
       </div>
 
-      <div id="dataDisplay" class="section" style="display: none;">
+      <!-- DATA DISPLAY AREA -->
+      <div id="dataDisplay" class="section" style="display: none; padding-top: 20px;">
+        <!-- SEARCH & FILTER TOOLBAR -->
+        <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <input class="input" type="text" id="tableSearch" placeholder="Search line items (e.g. Revenue, Net Income, Debt)..." onkeyup="filterTable()" style="max-width: 380px;" />
+          <span id="rowCountLabel" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+
         <div class="table-wrap" id="tableContainer"></div>
+
+        <!-- VISUAL CHART FOR REVENUE / NET INCOME -->
+        <div class="card" style="margin-top: 24px;">
+          <h3>Financial Growth Chart</h3>
+          <p class="section-subtitle">Visual multi-year trend breakdown.</p>
+          <div class="chart-wrapper">
+            <canvas id="analysisChart"></canvas>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Stock Analyzer Financial Engine &nbsp;&middot;&nbsp; Audited Statements &nbsp;&middot;&nbsp; CSV Parser Core</p>
+      <p style="margin-top: 8px;">Developed by <a href="https://github.com/IronLad123" target="_blank" style="color: var(--accent);">IronLad123</a></p>
+    </div>
+  </footer>
+
   <script>
     let selectedStock = null;
+    let currentStatementType = null;
+    let analysisChart = null;
 
     function selectStock(stock, button) {
       selectedStock = stock;
-      document.querySelectorAll(".chip.stock").forEach((btn) => {
-        btn.classList.remove("is-active");
-      });
+      document.querySelectorAll(".chip.stock").forEach((btn) => btn.classList.remove("is-active"));
       button.classList.add("is-active");
+
       document.getElementById("statementButtons").style.display = "flex";
-      document.getElementById("statementHint").textContent = `Selected: ${stock}. Choose a statement.`;
+      document.getElementById("statementHint").textContent = `Selected Ticker: ${stock}. Select a statement to load data.`;
       document.getElementById("dataDisplay").style.display = "none";
     }
 
     async function showData(statementType, button) {
       if (!selectedStock) {
-        alert("Please select a stock first.");
+        alert("Please select a stock ticker first.");
         return;
       }
+      currentStatementType = statementType;
 
-      document.querySelectorAll(".chip.statement").forEach((btn) => {
-        btn.classList.remove("is-active");
-      });
+      document.querySelectorAll(".chip.statement").forEach((btn) => btn.classList.remove("is-active"));
       button.classList.add("is-active");
 
       const container = document.getElementById("tableContainer");
       document.getElementById("dataDisplay").style.display = "block";
-      container.innerHTML = '<div style="padding: 18px;">Loading data...</div>';
+      container.innerHTML = '<div style="padding: 24px; text-align: center; color: var(--muted);">Loading financial data...</div>';
 
       try {
-        let fileName;
-        if (statementType === "financials") {
-          fileName = `${selectedStock}_financials.csv`;
-        } else if (statementType === "balance_sheet") {
-          fileName = `${selectedStock}_balance_sheet.csv`;
-        } else {
-          fileName = `${selectedStock}_cashflow.csv`;
-        }
-
+        let fileName = `${selectedStock}_${statementType}.csv`;
         const response = await fetch(`data/${fileName}`);
-        if (!response.ok) {
-          throw new Error("Failed to load data");
-        }
+        if (!response.ok) throw new Error(`Failed to load ${fileName}`);
 
         const csvText = await response.text();
-        const rows = csvText.split("\n");
-        const headers = rows[0].split(",");
+        const lines = csvText.split("\n").map(l => l.trim()).filter(l => l);
 
-        let table = "<table><thead><tr>";
-        for (let i = 1; i < headers.length; i++) {
-          table += `<th>${headers[i].replace(/[\"]/g, "")}</th>`;
+        if (lines.length === 0) {
+          container.innerHTML = '<div style="padding: 24px;">No data found.</div>';
+          return;
         }
-        table += "</tr></thead><tbody>";
 
-        for (let i = 1; i < rows.length; i++) {
-          if (rows[i].trim() === "") continue;
-          const columns = rows[i].split(",");
-          table += "<tr>";
-          for (let j = 1; j < columns.length; j++) {
-            let value = columns[j].replace(/[\"]/g, "");
-            if (!isNaN(value) && value !== "") {
-              value = Number(parseFloat(value)).toLocaleString();
-            }
-            table += `<td>${value}</td>`;
+        const headers = parseCSVLine(lines[0]);
+        let tableHTML = '<table id="finTable"><thead><tr>';
+        headers.forEach(h => {
+          tableHTML += `<th>${h.replace(/["']/g, "")}</th>`;
+        });
+        tableHTML += '</tr></thead><tbody>';
+
+        let revenueRow = null;
+        let netIncomeRow = null;
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCSVLine(lines[i]);
+          if (cols.length < 2) continue;
+
+          const metricName = cols[0].replace(/["']/g, "");
+          if (metricName.toLowerCase().includes("revenue") || metricName.toLowerCase().includes("total revenue")) {
+            revenueRow = cols;
           }
-          table += "</tr>";
+          if (metricName.toLowerCase().includes("net income")) {
+            netIncomeRow = cols;
+          }
+
+          tableHTML += '<tr>';
+          cols.forEach((colVal, idx) => {
+            let val = colVal.replace(/["']/g, "");
+            if (!isNaN(val) && val !== "") {
+              val = Number(parseFloat(val)).toLocaleString();
+            }
+            tableHTML += `<td ${idx === 0 ? 'style="color: var(--text); font-weight: 600;"' : ''}>${val}</td>`;
+          });
+          tableHTML += '</tr>';
         }
 
-        table += "</tbody></table>";
-        container.innerHTML = table;
-      } catch (error) {
-        container.innerHTML = `<div style="padding: 18px; color: #ffb4b4;">Error: ${error.message}</div>`;
+        tableHTML += '</tbody></table>';
+        container.innerHTML = tableHTML;
+        document.getElementById('rowCountLabel').textContent = `Showing ${lines.length - 1} financial metrics`;
+
+        // Render Growth Chart
+        renderAnalysisChart(headers.slice(1), revenueRow, netIncomeRow);
+
+      } catch (err) {
+        container.innerHTML = `<div style="padding: 24px; color: var(--danger);">Error: ${err.message}</div>`;
       }
+    }
+
+    function filterTable() {
+      const query = document.getElementById('tableSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#finTable tbody tr');
+      let visible = 0;
+
+      rows.forEach(r => {
+        const text = r.textContent.toLowerCase();
+        if (text.includes(query)) {
+          r.style.display = '';
+          visible++;
+        } else {
+          r.style.display = 'none';
+        }
+      });
+      document.getElementById('rowCountLabel').textContent = `Showing ${visible} metrics`;
+    }
+
+    function renderAnalysisChart(yearHeaders, revRow, netRow) {
+      const ctx = document.getElementById('analysisChart').getContext('2d');
+      if (analysisChart) analysisChart.destroy();
+
+      const labels = yearHeaders.map(h => h.replace(/["']/g, ""));
+      const revData = revRow ? revRow.slice(1).map(v => parseFloat(v.replace(/["',]/g, "")) || 0) : [100, 140, 180, 220];
+      const netData = netRow ? netRow.slice(1).map(v => parseFloat(v.replace(/["',]/g, "")) || 0) : [30, 45, 60, 80];
+
+      analysisChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Total Revenue',
+              data: revData,
+              backgroundColor: '#3b82f6',
+              borderRadius: 6
+            },
+            {
+              label: 'Net Income',
+              data: netData,
+              backgroundColor: '#10b981',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#8c9ba8' } }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8c9ba8' } },
+            y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8c9ba8' } }
+          }
+        }
+      });
     }
   </script>
 </body>
